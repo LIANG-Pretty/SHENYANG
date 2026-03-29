@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <title>瀋陽</title>
+</head>
+<body class="page-base">
+    <div class="main">
+        <p id="title">瀋陽</p>
+        <p id="title-en" href="main.html"></p>
+       
+    </div>
+
+    <script>
+        let text = "SHEN YANG";
+        let target = document.getElementById("title-en");
+    
+        let index = 0;
+        let interval = 150;
+    
+        function typeText() {
+        if (index < text.length) {
+            target.textContent += text.charAt(index);
+            index++;
+            setTimeout(typeText, interval);
+        } else {
+
+            // 打完以后变成按钮样式
+            target.style.display = "inline-block";
+            target.style.marginTop = "30px";
+            target.style.padding = "12px 30px";
+            target.style.border = "2px solid white";
+            target.style.borderRadius = "20px";
+            target.style.cursor = "pointer";
+            target.style.transition = "0.3s";
+
+            // hover效果
+            target.addEventListener("mouseover", function() {
+                target.style.background = "white";
+                target.style.color = "black";
+            });
+
+            target.addEventListener("mouseout", function() {
+                target.style.background = "transparent";
+                target.style.color = "white";
+            });
+
+            // 点击进入下一页
+            target.addEventListener("click", function() {
+                window.location.href = "main.html";
+            });
+        }
+    }
+
+
+    
+        // ページ読み込み後にタイピング開始
+        window.addEventListener("load", typeText);
+    </script>
+    
+    </body>
+    </html>
+    

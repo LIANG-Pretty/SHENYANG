@@ -1,0 +1,682 @@
+@charset "utf-8";
+
+/* =========================
+   共通（全ページ共通）
+========================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =========================
+   base.html（導入ページ）
+========================= */
+.page-base {
+  background-color: black;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+
+  opacity: 1;
+  transition: opacity 300ms;
+}
+
+.page-base.fade-out {
+  opacity: 0;
+}
+
+.page-base .main {
+  text-align: center;
+}
+
+.page-base #title {
+  font-size: 24px;
+  color: white;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+}
+
+.page-base #title-en {
+  font-size: 36px;
+  color: white;
+  font-family: "Oleo Script Swash Caps", sans-serif;
+  margin-top: 12px;
+
+  display: inline-block;
+  padding: 12px 30px;
+  border: 2px solid #fff;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.page-base #title-en:hover {
+  background: #fff;
+  color: #000;
+}
+
+
+/* =========================
+   main.html（トップページ）
+========================= */
+.top-bar {
+  height: 80px;
+  width: 100%;
+  background-color: #EED4AA;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-bar p {
+  margin: 0;
+  font-size: 48px;
+  font-weight: bold;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+
+/* =========================
+   main.html 4ブロック（2×2）
+========================= */
+.boxs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+
+  /* top-bar 分を引いて、下をちょうど埋める */
+  height: calc(100vh - 80px);
+}
+
+.box {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+
+  /* fade-in */
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.8s forwards;
+
+  /* hover */
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.box:nth-child(1) { animation-delay: 0.10s; }
+.box:nth-child(2) { animation-delay: 0.20s; }
+.box:nth-child(3) { animation-delay: 0.30s; }
+.box:nth-child(4) { animation-delay: 0.40s; }
+
+.box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  opacity: 0.65;
+  transition: transform 0.35s, opacity 0.35s;
+}
+
+.box span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  font-size: 48px;
+  font-family: "Oleo Script Swash Caps", sans-serif;
+  font-weight: 700;
+  color: #111;
+}
+
+/* hover：浮起 + 影 + 画像拡大 */
+.box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.25);
+  z-index: 10;
+}
+
+.box:hover img {
+  transform: scale(1.08);
+  opacity: 0.8;
+}
+
+/* fade-in */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================
+   footer（固定）
+========================= */
+.footer {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+
+  font-size: 14px;
+  color: #666;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+
+/* =========================
+   共通：戻るボタン、TOPボタン
+========================= */
+#topbtn {
+  position: fixed;
+  bottom: 20px;
+
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #EED4AA;
+
+  font-family: "Oleo Script Swash Caps", sans-serif;
+  font-weight: 700;
+  color: black;
+  font-size: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+#topbtn:hover {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.1);
+}
+
+.back-btn {
+  margin-top: 50px;
+  position: fixed;
+  top: 90px;
+  left: 50px;
+  z-index: 9999;
+}
+
+.back-btn img {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.back-btn img:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+
+/* =========================
+   food.html
+========================= */
+.foods {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  gap: 24px;
+  justify-content: center;
+  align-items: start;
+  padding: 24px;
+}
+
+.food {
+  width: 300px;
+  height: 352px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: black;
+}
+
+.food img {
+  width: 300px;
+  height: 231px;
+  object-fit: cover;
+  display: block;
+}
+
+.food span {
+  width: 300px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  margin-top: 8px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 24px;
+}
+
+
+/* =========================
+   fd01-fd10.html
+========================= */
+.fds {
+  width: 818px;
+  height: 772px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: black;
+}
+
+.fds img {
+  width: 620px;
+  height: 423px;
+  object-fit: cover;
+  display: block;
+}
+
+.fd {
+  width: 818px;
+  height: 266px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 24px;
+}
+
+
+/* =========================
+   history.html
+========================= */
+.historys {
+  margin-top: 99px;
+  width: 100%;
+  gap: 99px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: black;
+}
+
+.history {
+  width: 620px;
+  height: 539px;
+  text-align: center;
+}
+
+.history img {
+  width: 500px;
+  height: 232px;
+  display: block;
+  margin: 0 auto;
+}
+
+.history-title {
+  width: 620px;
+  margin: 24px 0;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+.history-text {
+  width: 620px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: justify;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+
+/* =========================
+   gift.html
+========================= */
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(2, 300px);
+  gap: 30px;
+  justify-content: center;
+  align-items: start;
+  padding: 24px;
+}
+
+.gift {
+  width: 250px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: black;
+}
+
+.gift img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.gift span {
+  width: 100px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  margin-top: 8px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 20px;
+}
+
+
+/* =========================
+   gt01-05.html
+========================= */
+.gts {
+  width: 780px;
+  height: 1200px;
+  margin: 99px auto 0;
+  text-align: center;
+}
+
+.gts img {
+  width: 620px;
+  height: 477px;
+  display: block;
+  margin: 0 auto;
+}
+
+.gt {
+  width: 736px;
+  height: 190px;
+  font-size: 32px;
+  text-align: left;
+  line-height: 1.8;
+  margin: 99px auto 99px;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+.gts-table {
+  width: 736px;
+  border-collapse: collapse;
+  margin: 99px auto 99px;
+  font-size: 20px;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+.gts-table th,
+.gts-table td {
+  border: 1px solid #999;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.gts-table th {
+  background: #f2f2f2;
+  width: 160px;
+}
+
+.gts-table tr:nth-child(odd) {
+  background-color: #f7f7f7;
+}
+
+.gts-table tr:nth-child(even) {
+  background-color: #fff;
+}
+
+
+/* =========================
+   travel.html
+========================= */
+.travels {
+  margin: 99px auto;
+  width: 434px;
+  height: 434px;
+  text-align: center;
+}
+
+.travels img {
+  width: 434px;
+  height: 295px;
+}
+
+.travels-a {
+  color: black;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #a69753;
+}
+
+
+/* =========================
+   tv01~tv07.html
+========================= */
+.travel-tv {
+  width: 675px;
+  height: 568px;
+  margin: 99px auto 99px;
+  text-align: center;
+}
+
+.travel-tv img {
+  width: 500px;
+  height: 350px;
+}
+
+.travel-h1 {
+  text-align: center;
+}
+
+
+/* =========================
+   SP版（スマホ用）
+========================= */
+@media (max-width: 768px) {
+
+  /* top-bar */
+  .top-bar {
+    height: 56px;
+  }
+
+  .top-bar p {
+    font-size: 24px;
+  }
+
+  /* main：スマホも2列 */
+  .boxs {
+    grid-template-columns: repeat(2, 1fr);
+    height: calc(100vh - 56px);
+  }
+
+  .box span {
+    font-size: 28px;
+  }
+
+  /* foods */
+  .foods {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .food {
+    width: 100%;
+    height: auto;
+  }
+
+  .food img {
+    width: 100%;
+    height: auto;
+  }
+
+  .food span {
+    width: 100%;
+    font-size: 20px;
+  }
+
+  /* fds */
+  .fds {
+    width: 100%;
+    height: auto;
+    padding: 0 16px;
+  }
+
+  .fds img {
+    padding-top: 100px;
+    padding-bottom: 20px;
+    width: 100%;
+    height: auto;
+  }
+
+  .fd {
+    width: 100%;
+    height: auto;
+    font-size: 18px;
+  }
+
+  /* history */
+  .historys {
+    gap: 48px;
+    margin-top: 48px;
+  }
+
+  .history {
+    width: 100%;
+    height: auto;
+    padding: 0 16px;
+  }
+
+  .history img {
+    width: 100%;
+    height: auto;
+  }
+
+  .history-title {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .history-text {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  /* gifts */
+  .gifts {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .gift {
+    width: 100%;
+    height: auto;
+  }
+
+  .gift img {
+    width: 100%;
+    height: auto;
+  }
+
+  .gift span {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  /* gts */
+  .gts {
+    width: 100%;
+    height: auto;
+    margin-top: 48px;
+    padding: 0 16px;
+  }
+
+  .gts img {
+    width: 100%;
+    height: auto;
+  }
+
+  .gt {
+    width: 100%;
+    font-size: 18px;
+    margin: 48px auto 48px;
+  }
+
+  .gts-table {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  /* travel */
+  .travels {
+    width: 100%;
+    height: auto;
+    padding: 0 16px;
+  }
+
+  .travels img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* travel-tv */
+  .travel-tv {
+    width: 100%;
+    height: auto;
+    padding: 0 16px;
+  }
+
+  .travel-tv img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* buttons */
+  #topbtn {
+    width: 44px;
+    height: 44px;
+    font-size: 12px;
+  }
+
+  .back-btn {
+    top: 70px;
+    left: 16px;
+  }
+
+  .back-btn img {
+    width: 32px;
+    height: 32px;
+  }
+}
